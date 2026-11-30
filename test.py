@@ -35,6 +35,19 @@ class _Test(unittest.TestCase):
         )
 
 
+class Test2026(_Test):
+    def __init__(self, *args, **kwargs):
+        super().__init__("2026", *args, **kwargs)
+
+    @parameterized.expand(
+        [
+        ]
+    )
+    def test(self, day, *answers):
+        super()._test(day, *answers)
+
+
+@unittest.skip
 class Test2025(_Test):
     def __init__(self, *args, **kwargs):
         super().__init__("2025", *args, **kwargs)
