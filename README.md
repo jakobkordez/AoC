@@ -2,6 +2,17 @@
 
 Semi-golfed Advent of Code Solutions and inputs
 
+## 2026 Benchmarks
+
+Timings done on ONE core of a Ryzen 7 5800X
+
+Print statements are replaced with noops
+
+| Day |    Time | Notes |
+| :-: | ------: | ----- |
+|  1  | 0.52 ms |       |
+|  2  | 0.42 ms |       |
+
 ## 2025 Benchmarks
 
 Timings done on ONE core of a Ryzen 7 5800X
