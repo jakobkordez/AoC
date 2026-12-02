@@ -42,6 +42,7 @@ class Test2026(_Test):
     @parameterized.expand(
         [
             ["d01", "273992372", "100606968"],
+            ["d02", "3681", "5935"],
         ]
     )
     def test(self, day, *answers):
