@@ -1,6 +1,5 @@
 from os import path
-from random import choice
-from typing import Callable, Any
+from typing import Callable
 from re import Pattern, match
 
 YEAR = 2026
@@ -58,63 +57,21 @@ def read(
     return split(file, operations)
 
 
-def binarySearch(a: int, b: int, f: Callable[[int], bool]) -> int:
-    """
-    Binary search for a value in range [a, b)
-
-    - `f`: function that returns `True` if the value is too high
-    """
-
-    while a < b:
-        m = (a + b) // 2
-        if f(m):
-            b = m
-        else:
-            a = m + 1
-    return a
-
-
 def clamp(a: int, x: int, b: int):
     return max(a, min(x, b))
 
 
-def splitByCount(s: str, c: int):
+def splitByCount(s: str | list, c: int):
     return [s[i : i + c] for i in range(0, len(s), c)]
 
 
 def rollSum(arr: list):
-    out = [0]
-    for e in arr:
-        out.append(out[-1] + e)
-    return out[1:]
+    t = 0
+    return [(t:=t+e) for e in arr]
 
 
 def roll(arr: list, n: int):
     return arr[n:] + arr[:n]
-
-
-def qsorted(arr: list, cmp: Callable[[Any, Any], int]) -> list:
-    """
-    Quick sort list with a custom comparator
-
-    Returns a new list
-    """
-
-    if len(arr) <= 1:
-        return arr
-    pivot = choice(arr)
-    left = []
-    middle = []
-    right = []
-    for x in arr:
-        cv = cmp(x, pivot)
-        if cv < 0:
-            left.append(x)
-        elif cv == 0:
-            middle.append(x)
-        else:
-            right.append(x)
-    return qsorted(left, cmp) + middle + qsorted(right, cmp)
 
 
 FOUR_NEIGHBOURS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
