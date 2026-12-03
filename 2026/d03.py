@@ -1,6 +1,6 @@
 from aoc import *
 
-data = read(3, ['\n', list])
+data = read(3, ['\n'])
 
 pt = [(y,x) for y,r in enumerate(data) for x,e in enumerate(r) if e == '#']
 pts = set(pt)
@@ -14,6 +14,6 @@ for ia,(ay,ax) in enumerate(pt):
         d = by+dx, bx-dy
         if c in pts and d in pts:
             if dy == 0: p1 += 1
-            p2 += 1
+            elif dx >= 0: p2 += 1
 print('Part 1:', p1)
-print('Part 2:', p2//2)
+print('Part 2:', p2)
