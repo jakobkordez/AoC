@@ -8,11 +8,11 @@ Timings done on ONE core of a Ryzen 7 5800X
 
 Print statements are replaced with noops
 
-| Day |    Time | Notes |
-| :-: | ------: | ----- |
-|  1  | 0.52 ms |       |
-|  2  | 0.42 ms |       |
-|  3  |  210 ms |       |
+| Day |    Time | Notes                |
+| :-: | ------: | -------------------- |
+|  1  | 0.52 ms |                      |
+|  2  | 0.42 ms |                      |
+|  3  |   25 ms | Optimized with Numpy |
 
 ## 2025 Benchmarks
 
