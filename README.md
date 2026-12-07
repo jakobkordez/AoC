@@ -14,6 +14,8 @@ Print statements are replaced with noops
 |  2  | 0.42 ms |                      |
 |  3  |   25 ms | Optimized with Numpy |
 |  4  |   11 ms |                      |
+|  5  |   17 ms |                      |
+|  6  |   16 ms |                      |
 
 ## 2025 Benchmarks
 
