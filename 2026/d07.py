@@ -1,52 +1,37 @@
 from aoc import *
-from collections import defaultdict
+import sympy as sp
 
 data = read(7, ['\n', ' '])
 
-def parseCoord(s): return tuple(map(int,s.split(',')))
+symbols = dict()
+def getSym(n):
+    if n not in symbols:
+        symbols[n] = sp.Symbol(n)
+    return symbols[n]
 
-pos = dict() # node : pos
-delt = defaultdict(list) # A: B+delta
-bw = list() # A - node - B
-nodes = set()
-
+sysx = []
+sysy = []
 for inst in data:
-    nodes.add(inst[0])
-    if inst[2] == 'at': pos[inst[0]] = parseCoord(inst[3])
+    if inst[2] == 'at':
+        x,y = map(int,inst[3].split(','))
+        a = getSym(inst[0])
+        sysx.append(a-x)
+        sysy.append(a-y)
     elif inst[2] == 'between':
-        bw.append((inst[3], inst[0], inst[5]))
-        nodes.add(inst[3])
-        nodes.add(inst[5])
+        a = getSym(inst[3])
+        b = getSym(inst[0])
+        c = getSym(inst[5])
+        sysx.append(a+c-2*b)
+        sysy.append(a+c-2*b)
     else:
-        x,y = parseCoord(inst[2])
-        delt[inst[0]].append((inst[-1],x,y))
-        delt[inst[-1]].append((inst[0],-x,-y))
-        nodes.add(inst[-1])
+        x,y = map(int,inst[2].split(','))
+        a = getSym(inst[0])
+        b = getSym(inst[-1])
+        sysx.append(b+x-a)
+        sysy.append(b+y-a)
 
-lastPos = 0
-while len(pos) != lastPos:
-    lastPos = len(pos)
-    for node in nodes:
-        if node in pos: continue
-        if node not in delt: continue
-        for b,x,y in delt[node]:
-            if b in pos:
-                bx,by = pos[b]
-                pos[node] = bx+x,by+y
-                break
-    for a,b,c in (e for e in bw if sum(n in pos for n in e)==2):
-        if a in pos and c in pos:
-            ax,ay = pos[a]
-            cx,cy = pos[c]
-            pos[b] = (ax+cx)//2,(ay+cy)//2
-        elif a in pos and b in pos:
-            ax,ay = pos[a]
-            bx,by = pos[b]
-            pos[c] = 2*bx-ax,2*by-ay
-        else:
-            bx,by = pos[b]
-            cx,cy = pos[c]
-            pos[a] = 2*bx-cx,2*by-cy
-
-sx,sy = pos['SHOVEL']
-print(f'Part 1: {sx},{sy}')
+syms = [symbols['SHOVEL'], symbols['X'], *(v for k,v in symbols.items() if k not in ('SHOVEL','X'))]
+(x1,x2,*_), = sp.linsolve(sysx, *syms)
+(y1,y2,*_), = sp.linsolve(sysy, *syms)
+print(f'Part 1: {x1},{y1}')
+print(f'Part 2: {x2},{y2}')
