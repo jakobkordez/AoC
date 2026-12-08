@@ -17,6 +17,7 @@ Print statements are replaced with noops
 |  5  |   17 ms |                      |
 |  6  |   16 ms |                      |
 |  7  |   99 ms |                      |
+|  8  | 0.17 ms |                      |
 
 ## 2025 Benchmarks
 
