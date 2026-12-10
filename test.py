@@ -49,6 +49,7 @@ class Test2026(_Test):
             ["d06", "1313", "46,56"],
             ["d07", "19959,11185", '17537,13787'],
             ["d08", "pwdqrbdgkpbqrgkp", 'pwrgkbpwdqrggdbp'],
+            ["d10", "35693199360", '881654400'],
         ]
     )
     def test(self, day, *answers):
