@@ -28,7 +28,6 @@ def merge(acc):
 
 acc = [(2026,2026)]
 for inst in reversed(data):
-    i += 1
     if inst[3] == '-':
         n = int(inst[2])
         acc2 = {(n-b,n-a) for a,b in acc}
