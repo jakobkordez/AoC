@@ -43,34 +43,40 @@ def validOn(data, y, x):
     elif (botR and leftR) or (topB and rightB): return '7'
     elif (botR and rightR) or (topB and leftB): return 'F'
     f = ''
-    if (topR or botR) and not(leftR or rightR): f += '|'
-    if (leftR or rightR) and not(topR or botR): f += '-'
-    if (topR or rightR) and not(leftR or botR): f += 'L'
-    if (topR or leftR) and not(rightR or botR): f += 'J'
-    if (botR or leftR) and not(rightR or topR): f += '7'
-    if (botR or rightR) and not(leftR or topR): f += 'F'
+    if not(topB or botB or leftR or rightR): f += '|'
+    if not(leftB or rightB or topR or botR): f += '-'
+    if not(topB or rightB or leftR or botR): f += 'L'
+    if not(topB or leftB or rightR or botR): f += 'J'
+    if not(botB or leftB or rightR or topR): f += '7'
+    if not(botB or rightB or topR or leftR): f += 'F'
     return f
 
 def deterministicFill(data, init):
-    if init == None: init = (p for p,e in enumerate2d(data) if e == '.')
     q = deque(init)
+    filled = []
     while q:
         y,x = q.popleft()
         if data[y][x] != '.': continue
         valid = validOn(data,y,x)
-        if valid == '': return False
+        if valid == '': return None
         if len(valid) == 1:
+            filled.append((y,x))
             data[y][x] = valid
             q.extend(e for e in fourNeighbours(y,x) if isIn(*e))
-    return True
+    return filled
 
 
 def calcTime(data):
     d = {'|': 2, '-': 3, 'F': 5, '7': 7, 'L': 11, 'J': 13}
     return sum(d[e]*(1+y+1000*x) for (y,x),e in enumerate2d(data) if e in d)
 
-deterministicFill(data, None)
+deterministicFill(data, (p for p,e in enumerate2d(data) if e == '.'))
 print('Part 1:', calcTime(data))
+
+# def draw(data):
+#     rp = {'-':'─', '|':'│', 'F':'╭', '7':'╮', 'J':'╯', 'L':'╰', '.':'·', '#':'█'}
+#     print(*(''.join(rp.get(c,c) for c in r) for r in data), sep='\n')
+# draw(data)
 
 def validateSingle(data, y, x):
     return data[y][x] in validOn(data, y, x)
@@ -83,22 +89,24 @@ def neighbours(e,y,x):
     elif e == 'L': return (y-1,x),(y,x+1)
     elif e == 'J': return (y-1,x),(y,x-1)
 
-def validate(data):
-    for (y,x),e in enumerate2d(data):
-        if e == '.' or e == '#': continue
-        if not validateSingle(data, y, x): return -1
-    q = deque([next((y,x) for (y,x),e in enumerate2d(data) if e != '#')])
-    seen = set()
+def validate(data, y,x, seen):
+    # for (y,x),e in enumerate2d(data):
+    #     if e == '.' or e == '#': continue
+    #     if not validateSingle(data, y, x): return -1
+    prev = -1,-1
+    curr = y,x
+    # seen = set()
+    count = 0
     loop = True
-    while q:
-        y,x = q.popleft()
-        if (y,x) in seen: continue
-        seen.add((y,x))
+    while curr not in seen:
+        y,x = curr
+        seen.add(curr)
+        count += 1
         e = get(data,y,x)
         if e == '#': return -1
         elif e == '.': loop = False
-        else: q.extend(neighbours(e,y,x))
-    return len(seen) if loop else 0
+        else: prev,curr = curr,next(p for p in neighbours(e,y,x) if p != prev)
+    return count if loop else 0
 
 pathLen = sum(1 for e in flatten(data) if e != '#')
 
@@ -115,42 +123,37 @@ def find(data, prev):
     return y,x
 
 
-best = 0
+from itertools import chain
+
+def checkAll(data, it):
+    seen = set()
+    for y,x in it:
+        val = validate(data, y, x, seen)
+        if val == pathLen: return True
+        if val != 0: return False
+    return None
 
 def backtracking(data, prev, dep=0):
-    global best
-    # yx = next(((y,x) for (y,x),e in enumerate2d(data) if e == '.'), None)
-    # yx = min(((y,x) for (y,x),e in enumerate2d(data) if e == '.'), default=None, key=lambda e: sum(e))
-    # yx = max(((y,x) for (y,x),e in enumerate2d(data) if e == '.'), default=None, key=lambda e: sum(get(data,e[0]+dy,e[1]+dx) != '.' for dy,dx in FOUR_NEIGHBOURS))
-    # if not yx:
-    #     print('at the end')
-    #     return None
-    # y,x = yx
     yx = find(data, prev)
-    if yx == None: return data if validate(data)==pathLen else None
+    if yx == None: raise 'Fuck you'
     y,x = yx
-    # print(dep, validOn(data,y,x))
+    print(dep)
     for c in validOn(data,y,x):
         dataCopy = [r[:] for r in data]
         dataCopy[y][x] = c
-        # if not validateSingle(dataCopy, y, x): continue
+
         fill = deterministicFill(dataCopy, ((y2,x2) for y2,x2 in fourNeighbours(y,x) if isIn(y2,x2)))
-        if not fill: continue
-        # val = validate(dataCopy)
-        # if val == pathLen: return dataCopy
-        # if val > 0 and val > best:
-        #     best = val
-        #     print(pathLen, best)
-        # if val != 0: continue
+        if fill is None: continue
+
+        check = checkAll(dataCopy, chain([(y,x)], fill))
+        if check == True: return dataCopy
+        if check == False: continue
+
         sol = backtracking(dataCopy, (y,x), dep+1)
         if sol: return sol
-        # data[y][x] = '.'
-        # for y,x in fill: data[y][x] = '.'
     return None
 
 
-# for r in data: print(''.join(r))
 bt = backtracking(data, (0,0))
 assert(bt and 'Must find solution')
-# for r in bt: print(''.join(r))
 print('Part 2:', calcTime(bt))
