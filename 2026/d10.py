@@ -36,7 +36,7 @@ def prepareDistanceMap(shelter):
     return dmp
 
 
-K = 10000
+K = 2000
 def solveShelter(shelter):
     dmp = prepareDistanceMap(shelter)
     init = tuple((y,x) for (y,x),e in enumerate2d(shelter) if e == '@')
