@@ -24,4 +24,4 @@ for row in data:
         elif c == 'R': nd = (d[0],d[1]+1)
         if nd in kbd: d = nd
     r += kbd[d]
-print('Part 1:', r)
+print('Part 2:', r)
