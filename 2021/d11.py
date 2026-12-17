@@ -8,7 +8,7 @@ p2 = 0
 while not np.all(d == 0):
     d += 1
     p2 += 1
-    fl = np.zeros_like(d, dtype=np.bool8)
+    fl = np.zeros_like(d, dtype=np.bool)
     while True:
         nfl = np.logical_and(d > 9, np.logical_not(fl))
         if not nfl.any():

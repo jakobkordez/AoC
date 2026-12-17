@@ -1,7 +1,7 @@
 import numpy as np
 
 with open('i03.txt') as file:
-    data = np.array([list(a.strip()) for a in file.readlines()], dtype=np.int0)
+    data = np.array([list(a.strip()) for a in file.readlines()], dtype=np.int32)
 
 bits = data.shape[1]                # Number of bits
 bp = 2 ** np.arange(bits)[::-1]     # Helper array [.., 8, 4, 2, 1]
