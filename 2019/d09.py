@@ -1,5 +1,4 @@
 from aoc import *
-from copy import copy
 
 originalData = read(9, [",", int])
 
@@ -19,7 +18,7 @@ def parseParams(data: list[int], i: int, n: int, rel: int) -> list[int]:
 
 
 def run(inputs: list[int]) -> bool:
-    data = copy(originalData) + [0] * 100000
+    data = originalData + [0] * 100000
     i = 0
     output = []
     rel = 0
@@ -72,5 +71,5 @@ def run(inputs: list[int]) -> bool:
             raise Exception("Invalid instruction", data[i])
 
 
-print("Part 1:", run([1]))
-print("Part 1:", run([2]))
+print("Part 1:", run([1])[0])
+print("Part 2:", run([2])[0])

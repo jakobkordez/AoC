@@ -66,5 +66,5 @@ def run(inputVal: int) -> list[int]:
             raise Exception("Invalid instruction", data[i])
 
 
-print("Part 1:", run(1))
-print("Part 2:", run(5))
+print("Part 1:", run(1)[-1])
+print("Part 2:", run(5)[0])

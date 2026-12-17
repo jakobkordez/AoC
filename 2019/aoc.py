@@ -1,12 +1,11 @@
 from os import path
-from random import choice
-from typing import Callable, Any
+from typing import Callable
 from re import Pattern, match
 
 YEAR = 2019
 
 
-def _read(s: str, operation: list):
+def split(s: str, operation: list):
     if not operation:
         return s
     cop, *operation = operation
@@ -17,7 +16,7 @@ def _read(s: str, operation: list):
     else:
         ts = cop(s)
     if operation:
-        return [_read(x, operation) for x in ts]
+        return [split(x, operation) for x in ts]
     else:
         return ts
 
@@ -55,71 +54,29 @@ def read(
     with open(inpPath) as f:
         file = f.read().rstrip(rstrip).lstrip(lstrip)
 
-    return _read(file, operations)
-
-
-def binarySearch(a: int, b: int, f: Callable[[int], bool]) -> int:
-    """
-    Binary search for a value in range [a, b)
-
-    - `f`: function that returns `True` if the value is too high
-    """
-
-    while a < b:
-        m = (a + b) // 2
-        if f(m):
-            b = m
-        else:
-            a = m + 1
-    return a
+    return split(file, operations)
 
 
 def clamp(a: int, x: int, b: int):
     return max(a, min(x, b))
 
 
-def splitByCount(s: str, c: int):
+def splitByCount(s: str | list, c: int):
     return [s[i : i + c] for i in range(0, len(s), c)]
 
 
 def rollSum(arr: list):
-    out = [arr[0]] * len(arr)
-    for i in range(1, len(arr)):
-        out[i] = out[i - 1] + arr[i]
-    return out
+    t = 0
+    return [(t:=t+e) for e in arr]
 
 
 def roll(arr: list, n: int):
     return arr[n:] + arr[:n]
 
 
-def qsorted(arr: list, cmp: Callable[[Any, Any], int]) -> list:
-    """
-    Quick sort list with a custom comparator
-
-    Returns a new list
-    """
-
-    if len(arr) <= 1:
-        return arr
-    pivot = choice(arr)
-    left = []
-    middle = []
-    right = []
-    for x in arr:
-        cv = cmp(x, pivot)
-        if cv < 0:
-            left.append(x)
-        elif cv == 0:
-            middle.append(x)
-        else:
-            right.append(x)
-    return qsorted(left, cmp) + middle + qsorted(right, cmp)
-
-
-FOUR_NEIGHBOURS = ((0, -1), (1, 0), (0, 1), (-1, 0))
-SIX_NEIGHBOURS = ((0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0), (1, 0, 0), (-1, 0, 0))
-EIGHT_NEIGHBOURS = (*FOUR_NEIGHBOURS, (1, 1), (1, -1), (-1, 1), (-1, -1))
+FOUR_NEIGHBOURS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
+SIX_NEIGHBOURS = [(0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0), (1, 0, 0), (-1, 0, 0)]
+EIGHT_NEIGHBOURS = [*FOUR_NEIGHBOURS, (1, 1), (1, -1), (-1, 1), (-1, -1)]
 
 
 def _downloadInput(day: int):
@@ -162,3 +119,6 @@ if __name__ == "__main__":
         print("[AoC]: Creating new file")
         with open(pth, "w") as f:
             f.write(f"from aoc import *\n\ndata = read({day})")
+
+    with open(pth) as f:
+        exec(f.read())
