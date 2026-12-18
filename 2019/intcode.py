@@ -14,6 +14,11 @@ class Computer:
         self.inputQueue.append(value)
         if run: self.run()
 
+    def feedAscii(self, string: str, run=True, newLine=True):
+        if newLine: string += '\n'
+        self.inputQueue.extend(string.encode('ascii'))
+        if run: self.run()
+
     def steal(self) -> int:
         return self.outputQueue.popleft()
 
@@ -91,4 +96,4 @@ class Computer:
             else:
                 raise Exception("Invalid instruction", self.mem[self.i])
 
-def readProgram(day) -> list[int]: read(day, [',', int])
+def readProgram(day) -> list[int]: return read(day, [',', int])
