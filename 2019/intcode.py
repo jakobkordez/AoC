@@ -28,6 +28,11 @@ class Computer:
     def rob(self, n: int) -> list[int]:
         return [self.steal() for _ in range(n)]
 
+    def rob(self) -> list[int]:
+        ret = list(self.outputQueue)
+        self.outputQueue.clear()
+        return ret
+
     def feedAndSteal(self, value: int) -> int:
         self.feed(value)
         return self.steal()
