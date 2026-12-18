@@ -1,6 +1,7 @@
 from collections import deque
+from aoc import read
 
-class IntcodeComputer:
+class Computer:
     def __init__(self, program, inputQueue=[], run=True):
         self.mem = program + [0] * 100000
         self.inputQueue = deque(inputQueue)
@@ -89,3 +90,5 @@ class IntcodeComputer:
                 self._isDone = True
             else:
                 raise Exception("Invalid instruction", self.mem[self.i])
+
+def readProgram(day) -> list[int]: read(day, [',', int])

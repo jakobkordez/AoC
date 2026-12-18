@@ -1,11 +1,11 @@
 from aoc import *
 from itertools import permutations
-from intcode import IntcodeComputer
+from intcode import *
 
-program = read(7, [",", int])
+program = readProgram(7)
 
 def solve(phases):
-    amps = [IntcodeComputer(program, [phase]) for phase in phases]
+    amps = [Computer(program, [phase]) for phase in phases]
     val = 0
     while not amps[-1].isDone():
         for amp in amps:

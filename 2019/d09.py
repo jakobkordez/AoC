@@ -1,9 +1,9 @@
 from aoc import *
-from intcode import IntcodeComputer
+from intcode import *
 
-program = read(9, [",", int])
+program = readProgram(9)
 
-c = IntcodeComputer(program)
+c = Computer(program)
 print("Part 1:", c.feedAndSteal(1))
-c = IntcodeComputer(program)
+c = Computer(program)
 print("Part 2:", c.feedAndSteal(2))

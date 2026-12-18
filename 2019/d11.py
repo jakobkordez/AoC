@@ -1,14 +1,14 @@
 from aoc import *
 from collections import defaultdict
-from intcode import IntcodeComputer
+from intcode import *
 
-program = read(11, [',', int])
+program = readProgram(11)
 
 def solve(startColor):
     mp = defaultdict(int)
     y = x = 0
     dy,dx = -1,0
-    robot = IntcodeComputer(program, [startColor])
+    robot = Computer(program, [startColor])
     while not robot.isDone():
         mp[(y,x)] = robot.steal()
         if robot.steal() == 0: dy,dx = -dx,dy

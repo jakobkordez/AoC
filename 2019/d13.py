@@ -1,9 +1,9 @@
 from aoc import *
-from intcode import IntcodeComputer
+from intcode import *
 
-program = read(13, [',', int])
+program = readProgram(13)
 program[0] = 2
-c = IntcodeComputer(program)
+c = Computer(program)
 
 px = 18
 p1 = 0

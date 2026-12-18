@@ -1,10 +1,10 @@
 from aoc import *
-from intcode import IntcodeComputer
+from intcode import *
 
-program = read(2, [",", int])
+program = readProgram(2)
 
 def run(noun: int, verb: int) -> int:
-    c = IntcodeComputer(program, run=False)
+    c = Computer(program, run=False)
     c.mem[1] = noun
     c.mem[2] = verb
     c.run()

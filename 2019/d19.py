@@ -1,9 +1,9 @@
 from aoc import *
 from intcode import *
 
-program = read(19, [',', int])
+program = readProgram(19)
 
-def getAt(y,x): return IntcodeComputer(program, [x,y]).steal()
+def getAt(y,x): return Computer(program, [x,y]).steal()
 
 N = 50
 print('Part 1:', sum(getAt(y,x) for x in range(N) for y in range(N)))
