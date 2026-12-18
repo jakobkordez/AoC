@@ -8,9 +8,7 @@ c = Computer(program)
 px = 18
 p1 = 0
 while not c.isDone():
-    x = c.steal()
-    y = c.steal()
-    t = c.steal()
+    x,y,t = c.rob(3)
     if x == -1 and y == 0: score = t
     elif t == 4: c.feed(clamp(-1,x-px,1))
     elif t == 3: px = x
