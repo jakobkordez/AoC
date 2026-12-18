@@ -10,8 +10,8 @@ class Computer:
         self.i = self.rel = 0
         if run: self.run()
 
-    def feed(self, value: int, run=True):
-        self.inputQueue.append(value)
+    def feed(self, *values: int, run=True):
+        self.inputQueue.extend(values)
         if run: self.run()
 
     def feedAscii(self, string: str, run=True, newLine=True):
@@ -21,6 +21,12 @@ class Computer:
 
     def steal(self) -> int:
         return self.outputQueue.popleft()
+
+    def hasOutput(self) -> bool:
+        return len(self.outputQueue) > 0
+
+    def rob(self, n: int) -> list[int]:
+        return [self.steal() for _ in range(n)]
 
     def feedAndSteal(self, value: int) -> int:
         self.feed(value)
