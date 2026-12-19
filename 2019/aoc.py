@@ -104,6 +104,9 @@ def _downloadInput(day: int):
 if __name__ == "__main__":
     import datetime
     import argparse
+    import shutil
+    import subprocess
+    import sys
 
     parser = argparse.ArgumentParser()
     parser.add_argument("-d", type=int, default=None, required=False)
@@ -119,6 +122,15 @@ if __name__ == "__main__":
         print("[AoC]: Creating new file")
         with open(pth, "w") as f:
             f.write(f"from aoc import *\n\ndata = read({day})")
+        subprocess.run([shutil.which("code") or "code", pth])
 
     with open(pth) as f:
-        exec(f.read())
+        code = compile(f.read(), pth, "exec")
+    try:
+        exec(code)
+    except Exception as e:
+        # Skip this launcher's frame so the traceback starts in the solution file;
+        # the default hook keeps Python's colored output
+        e = e.with_traceback(e.__traceback__.tb_next)
+        sys.excepthook(type(e), e, e.__traceback__)
+        sys.exit(1)
