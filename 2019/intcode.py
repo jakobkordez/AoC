@@ -25,8 +25,21 @@ class Computer:
     def hasOutput(self) -> bool:
         return len(self.outputQueue) > 0
 
-    def rob(self, n: int) -> list[int]:
-        return [self.steal() for _ in range(n)]
+    def rob(self, n: int = None) -> list[int]:
+        if n != None:
+            return [self.steal() for _ in range(n)]
+        else:
+            ret = list(self.outputQueue)
+            self.outputQueue.clear()
+            return ret
+
+    def robAscii(self) -> str:
+        ret = bytes(self.outputQueue).decode('ascii')
+        self.outputQueue.clear()
+        return ret
+
+    def ghost(self):
+        self.outputQueue.clear()
 
     def feedAndSteal(self, value: int) -> int:
         self.feed(value)
