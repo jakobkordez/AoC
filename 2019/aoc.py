@@ -78,6 +78,9 @@ FOUR_NEIGHBOURS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
 SIX_NEIGHBOURS = [(0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0), (1, 0, 0), (-1, 0, 0)]
 EIGHT_NEIGHBOURS = [*FOUR_NEIGHBOURS, (1, 1), (1, -1), (-1, 1), (-1, -1)]
 
+def fourNeighbours(y, x): return ((y+dy, x+dx) for dy,dx in FOUR_NEIGHBOURS)
+def eightNeighbours(y, x): return ((y+dy, x+dx) for dy,dx in EIGHT_NEIGHBOURS)
+def sixNeighbours(z, y, x): return ((z+dz, y+dy, x+dx) for dz,dy,dx in SIX_NEIGHBOURS)
 
 def _downloadInput(day: int):
     import requests
